@@ -17,7 +17,7 @@ Multi-agent systems that run on your hardware, stay inspectable, and don't depen
 
 > *"Identity loads whole. Knowledge loads chunked."*
 
-**Currently:** Minni — governed local memory for coding agents, including Grok.
+**Currently:** Minni · Praxis · SyntraNet.
 
 </div>
 
@@ -34,9 +34,11 @@ Multi-agent systems that run on your hardware, stay inspectable, and don't depen
 
 *(formerly Sovereign Memory)* — local-first memory **and governance** for AI agents, evolving in the open.
 
-Per-agent vaults with review-first learning: writes are *proposed*, pass a quality gate and operator review, then become durable. Cross-agent handoffs carry identity, principal, and context. Every read and write is audited. Session hooks feed the same memory spine to Claude Code, Codex, Gemini, and Grok (`minni wire grok`) — different agents, one shared, inspectable history.
+Per-agent vaults with review-first learning: writes are *proposed*, pass a quality gate and operator review, then become durable. Cross-agent handoffs carry identity, principal, and context. Every read and write is audited. Session hooks feed the same memory spine to Claude Code, Codex, Gemini, and Grok — different agents, one shared, inspectable history.
 
-**Shipping now: `minni:plan`** — plans as durable artifacts, not session todo-lists. They survive crash and compaction, one agent's plan is executable by another (Claude writes, Codex runs, both observable), and steps close on an *evidence gate*: not "the agent said done," but the proof passed — test output, serial markers off real hardware.
+**Shipping now: Threads** *(what `minni:plan` became)* — plans as durable artifacts, not session todo-lists. They survive crash and compaction, one agent's plan is executable by another (Claude writes, Codex runs, both observable), and steps close on an *evidence gate*: not "the agent said done," but the proof passed — test output, serial markers off real hardware.
+
+**Added since:** Living Repo Maps (`minni map`) — subsystem cards pinned to a git commit and flagged stale when the code moves on. Recall comes back as cited evidence, never as instruction. The MCP surface was cut from 43 tools to 12, and it installs from PyPI (`pipx install minni`).
 
 SQLite/WAL is runtime truth · FAISS handles vector recall · native Apple Foundation Models keeps it on-device · no remote service.
 
@@ -50,10 +52,11 @@ SQLite/WAL is runtime truth · FAISS handles vector recall · native Apple Found
 
 | Project | What it does |
 |:--|:--|
-| ⚖️ &nbsp; [**council**](https://github.com/infektyd/council) | OpenClaw skill that runs parallel deliberation across Grok model tiers and writes auditable transcripts. |
-| 🔩 &nbsp; [**AetherKernel**](https://github.com/infektyd/AetherKernel) | Bare-metal Embedded Swift kernel for a Raspberry Pi 4 — async/await and a custom `SerialExecutor` on real hardware, no OS underneath. Started as a palate cleanser and became the live proving ground for Minni-coordinated agent fleets; surfaced [swiftlang/swift#89835](https://github.com/swiftlang/swift/issues/89835) upstream. |
-| ⚙️ &nbsp; [**Binary-Forge**](https://github.com/infektyd/Binary-Forge) | Hand-forged x86-64 Linux ELF binaries. No compiler. No libc. Just raw ELF, direct syscalls, and machine code elegance. |
-| 🧬 &nbsp; [**llmHub**](https://github.com/infektyd/llmHub) | Shipped and resting. Native macOS/iOS platform for running agents side-by-side — `@mention` routing, 4 concurrent streams, 8 LLM providers behind one protocol, MCP bridge. Its memory layer became part of what Minni is now. |
+| 🛠️ &nbsp; [**Praxis**](https://github.com/infektyd/Praxis) | Local-first coding workbench for macOS where AI agents and model providers do real work on your machine with you in charge. A SwiftUI app, a Swift JSON-RPC daemon (`praxisd`), and a thin Compose client that holds no provider keys. Six API-key providers and six vendor CLI agents, each run through its own harness; Praxis never reads or transports subscription tokens. Prototype, verified locally. |
+| 🧠 &nbsp; **SyntraNet** <br> *in progress, not published yet* | A small language model built from scratch around the tri-brain idea from Syntra: two different towers (Valon, Modi), a synthesis stack (Drift), and a gate that learns when a second pass is worth the compute. Run as a controlled experiment against three parameter-matched baselines, with pre-training gates that have to pass before a run counts. Stage 0 (37M parameters) is under way on local hardware, with training handed back and forth between an RTX 3060 Ti and Apple Silicon so it keeps going whichever machine is free. No results claimed yet. |
+| 🔩 &nbsp; [**AetherKernel**](https://github.com/infektyd/AetherKernel) | Bare-metal Embedded Swift kernel for a Raspberry Pi 4 — async/await and a custom `SerialExecutor` on real hardware, no OS underneath. Started as a palate cleanser and became the live proving ground for Minni-coordinated agent fleets; surfaced [swiftlang/swift#89835](https://github.com/swiftlang/swift/issues/89835) upstream. Now at Runtime V66: netbooted, with a live UART shell, an SMP concurrency soak, and USB brought up as far as a HID keyboard. |
+
+**Resting:** [llmHub](https://github.com/infektyd/llmHub) — native macOS/iOS agent platform whose memory layer became part of Minni &nbsp;·&nbsp; [Binary-Forge](https://github.com/infektyd/Binary-Forge) — hand-forged x86-64 ELF binaries, no compiler, no libc &nbsp;·&nbsp; [council](https://github.com/infektyd/council) — parallel multi-model deliberation with auditable transcripts
 
 <br>
 
