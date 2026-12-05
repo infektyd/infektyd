@@ -17,7 +17,7 @@ Multi-agent systems that run on your hardware, stay inspectable, and don't depen
 
 > *"Identity loads whole. Knowledge loads chunked."*
 
-**Currently:** Minni.
+**Currently:** Minni — governed local memory for coding agents, including Grok.
 
 </div>
 
@@ -34,7 +34,7 @@ Multi-agent systems that run on your hardware, stay inspectable, and don't depen
 
 *(formerly Sovereign Memory)* — local-first memory **and governance** for AI agents, evolving in the open.
 
-Per-agent vaults with review-first learning: writes are *proposed*, pass a quality gate and operator review, then become durable. Cross-agent handoffs carry identity, principal, and context. Every read and write is audited. Session hooks feed the same memory spine to Claude Code, Codex, Gemini, and Grok — different agents, one shared, inspectable history.
+Per-agent vaults with review-first learning: writes are *proposed*, pass a quality gate and operator review, then become durable. Cross-agent handoffs carry identity, principal, and context. Every read and write is audited. Session hooks feed the same memory spine to Claude Code, Codex, Gemini, and Grok (`minni wire grok`) — different agents, one shared, inspectable history.
 
 **Shipping now: `minni:plan`** — plans as durable artifacts, not session todo-lists. They survive crash and compaction, one agent's plan is executable by another (Claude writes, Codex runs, both observable), and steps close on an *evidence gate*: not "the agent said done," but the proof passed — test output, serial markers off real hardware.
 
@@ -50,6 +50,7 @@ SQLite/WAL is runtime truth · FAISS handles vector recall · native Apple Found
 
 | Project | What it does |
 |:--|:--|
+| ⚖️ &nbsp; [**council**](https://github.com/infektyd/council) | OpenClaw skill that runs parallel deliberation across Grok model tiers and writes auditable transcripts. |
 | 🔩 &nbsp; [**AetherKernel**](https://github.com/infektyd/AetherKernel) | Bare-metal Embedded Swift kernel for a Raspberry Pi 4 — async/await and a custom `SerialExecutor` on real hardware, no OS underneath. Started as a palate cleanser and became the live proving ground for Minni-coordinated agent fleets; surfaced [swiftlang/swift#89835](https://github.com/swiftlang/swift/issues/89835) upstream. |
 | ⚙️ &nbsp; [**Binary-Forge**](https://github.com/infektyd/Binary-Forge) | Hand-forged x86-64 Linux ELF binaries. No compiler. No libc. Just raw ELF, direct syscalls, and machine code elegance. |
 | 🧬 &nbsp; [**llmHub**](https://github.com/infektyd/llmHub) | Shipped and resting. Native macOS/iOS platform for running agents side-by-side — `@mention` routing, 4 concurrent streams, 8 LLM providers behind one protocol, MCP bridge. Its memory layer became part of what Minni is now. |
